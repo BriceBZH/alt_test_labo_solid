@@ -21,18 +21,16 @@ class LabController extends AbstractController
         if ($inputJson) {
             $decoded = json_decode($inputJson, true);
             if (json_last_error() === JSON_ERROR_NONE) {
+                
                 $planning = $this->planningService->generatePlanning($decoded);
                 $result = $planning->getPlanning();
-                // dd($result);
             } else {
                 $data["error"] = "JSON invalide : " . json_last_error_msg();
             }
         }
-
-        // var_dump($result);
-        // die;
+        $result = isset($result) ? $result : NULL;
         $this->render("home.html.twig", [
-            "result" => $result ?? null
+            "result" =>  $result
         ]);
     }
 }
